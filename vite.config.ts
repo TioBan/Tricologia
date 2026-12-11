@@ -6,7 +6,10 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const base = process.env.GITHUB_ACTIONS ? '/Tricologia/' : '/';
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -21,7 +24,7 @@ export default defineConfig(() => {
           'sqlite3.wasm',
         ],
         manifest: {
-          id: '/',
+          id: base,
           name: 'Tressia Medical — Tricologia Clínica Offline',
           short_name: 'Tressia',
           description:
@@ -31,24 +34,24 @@ export default defineConfig(() => {
           display: 'standalone',
           orientation: 'any',
           lang: 'pt-BR',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           categories: ['medical', 'health', 'productivity'],
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: `${base}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: `${base}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: `${base}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -125,6 +128,23 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      // Rewrites root-relative "/src/assets/..." URLs to include the configured base path on GitHub Pages.
+      {
+        name: 'rewrite-unbundled-src-assets-base',
+        apply: 'build',
+        transform(code: string, id: string) {
+          if (base === '/' || !/\.(?:tsx?|jsx?|css)$/.test(id)) {
+            return null;
+          }
+          if (!code.includes('/src/assets/')) {
+            return null;
+          }
+          return {
+            code: code.replace(/(["'`(])\/src\/assets\//g, `$1${base}src/assets/`),
+            map: null,
+          };
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
