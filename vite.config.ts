@@ -7,6 +7,7 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: '/Tricologia/',
     plugins: [
       react(),
       tailwindcss(),
@@ -21,7 +22,7 @@ export default defineConfig(() => {
           'sqlite3.wasm',
         ],
         manifest: {
-          id: '/',
+          id: '/Tricologia/',
           name: 'TrichoClin — Tricologia Clínica Offline',
           short_name: 'TrichoClin',
           description:
@@ -31,24 +32,24 @@ export default defineConfig(() => {
           display: 'standalone',
           orientation: 'any',
           lang: 'pt-BR',
-          start_url: '/',
-          scope: '/',
+          start_url: '/Tricologia/',
+          scope: '/Tricologia/',
           categories: ['medical', 'health', 'productivity'],
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/Tricologia/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/Tricologia/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/Tricologia/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
