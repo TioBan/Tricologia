@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, Lock, ShieldCheck, Stethoscope } from 'lucide-react';
+import heroClinicImg from '../assets/images/trichology_clinic_hero_1797028901638.jpg';
+import ledTherapyImg from '../assets/images/trichology_led_therapy_1797028902824.jpg';
+import macroFolliclesImg from '../assets/images/trichoscopy_macro_follicles_1797028902140.jpg';
 import {
   authenticateLocalClinician,
   registerLocalClinician,
@@ -7,6 +10,7 @@ import {
   type LocalClinicianProfile,
 } from '../services/localAuth';
 import type { StorageDiagnostics } from '../types/clinical';
+import { BrandMark } from './BrandMark';
 import { OfflineBanner, PWAInstallButton } from './PWAControls';
 
 interface ClinicalPhotoSlide {
@@ -20,21 +24,21 @@ interface ClinicalPhotoSlide {
 const CLINICAL_PHOTOS: ClinicalPhotoSlide[] = [
   {
     id: 'consultation',
-    src: '/src/assets/images/trichology_clinic_hero_1797028901638.jpg',
+    src: heroClinicImg,
     title: 'Videodermatoscopia e Avaliação Clínica',
     subtitle: 'Documentação tricoscópica estruturada por região anatômica e linha do tempo evolutiva.',
     alt: 'Especialista em tricologia clínica realizando exame de videodermatoscopia no couro cabeludo',
   },
   {
     id: 'macro',
-    src: '/src/assets/images/trichoscopy_macro_follicles_1797028902140.jpg',
+    src: macroFolliclesImg,
     title: 'Análise Folicular de Alta Fidelidade',
     subtitle: 'Imagens diagnósticas gravadas diretamente no OPFS com integridade verificada por SHA-256.',
     alt: 'Fotografia tricoscópica macro em 50x destacando unidades foliculares e hastes capilares saudáveis',
   },
   {
     id: 'therapy',
-    src: '/src/assets/images/trichology_led_therapy_1797028902824.jpg',
+    src: ledTherapyImg,
     title: 'Protocolos e Terapias Combinadas',
     subtitle: 'Gestão de fotobiomodulação, sessões em consultório, prescrições em PDF e retornos.',
     alt: 'Sala clínica de tricologia equipada com fotobiomodulação LED e frascos terapêuticos',
@@ -49,7 +53,6 @@ interface LoginViewProps {
 
 export const LoginView: React.FC<LoginViewProps> = ({
   existingProfile,
-  diagnostics,
   onAuthenticated,
 }) => {
   const [selectedSlideIdx, setSelectedSlideIdx] = useState(0);
@@ -64,7 +67,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
   const [passwordConfirm, setPasswordConfirm] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [registry, setRegistry] = useState('');
-  const [clinicName, setClinicName] = useState('Clínica de Tricologia');
+  const [clinicName, setClinicName] = useState('Tressia Medical');
   const [showPassword, setShowPassword] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
@@ -127,20 +130,17 @@ export const LoginView: React.FC<LoginViewProps> = ({
           {/* Cabeçalho discreto da galeria */}
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <img src="/icon.svg" alt="" className="h-8 w-8 rounded-lg shrink-0" />
+              <BrandMark className="h-8 w-8 rounded-lg shrink-0" />
               <span className="font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap">
-                TrichoClin
+                Tressia Medical
               </span>
             </div>
-            <p className="text-xs text-slate-300 tracking-wide">
-              Prontuário de Tricologia Clínica · Offline-First
-            </p>
           </div>
 
           {/* Foto Principal de Destaque com Scrim de Contraste */}
-          <div className="relative flex-1 min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] overflow-hidden rounded-xl border border-white/10 bg-slate-900">
+          <div className="relative w-full aspect-[16/10] lg:flex-1 lg:aspect-auto lg:min-h-[420px] overflow-hidden rounded-xl border border-white/10 bg-slate-900">
             {failedImages[activeSlide.id] ? (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-teal-950 via-slate-900 to-slate-950 p-8 text-center">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-teal-950 via-slate-900 to-slate-950 p-8 text-center">
                 <Stethoscope className="h-10 w-10 text-teal-400 mb-3" />
                 <p className="text-base font-medium text-white">{activeSlide.title}</p>
               </div>
@@ -151,7 +151,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 alt={activeSlide.alt}
                 referrerPolicy="no-referrer"
                 onError={() => handleImageError(activeSlide.id)}
-                className="h-full w-full object-cover transition-opacity duration-300"
+                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
               />
             )}
 
@@ -185,9 +185,9 @@ export const LoginView: React.FC<LoginViewProps> = ({
                       : 'border-white/15 opacity-75 hover:opacity-100 hover:border-white/35'
                   }`}
                 >
-                  <div className="aspect-[4/3] w-full bg-slate-900 overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full bg-slate-900 overflow-hidden">
                     {failedImages[photo.id] ? (
-                      <div className="flex h-full w-full items-center justify-center bg-slate-800 text-xs text-slate-400">
+                      <div className="absolute inset-0 flex items-center justify-center bg-slate-800 text-xs text-slate-400">
                         {photo.title}
                       </div>
                     ) : (
@@ -196,7 +196,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                         alt={photo.alt}
                         referrerPolicy="no-referrer"
                         onError={() => handleImageError(photo.id)}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     )}
                   </div>
@@ -214,12 +214,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         {/* Coluna Direita: Painel de Autenticação Local */}
         <section className="lg:col-span-5 bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-slate-200">
           {/* Topo do painel de acesso */}
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-xs text-slate-500">
-              {diagnostics?.persistent
-                ? 'Cofre local OPFS pronto'
-                : 'Sessão local em memória'}
-            </span>
+          <div className="flex items-center justify-end gap-4 min-h-8">
             <PWAInstallButton />
           </div>
 
@@ -438,11 +433,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
             )}
           </div>
 
-          {/* Rodapé discreto de conformidade LGPD */}
-          <div className="border-t border-slate-100 pt-4 text-xs text-slate-500 flex items-center justify-between gap-3">
-            <span>Armazenamento 100% local (SQLite WASM + OPFS)</span>
-            <span className="shrink-0">LGPD</span>
-          </div>
+          {/* Espaçador inferior para alinhamento visual do formulário */}
+          <div aria-hidden="true" className="min-h-4" />
         </section>
       </div>
     </div>

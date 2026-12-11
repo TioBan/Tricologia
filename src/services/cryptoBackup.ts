@@ -4,7 +4,7 @@
  * ============================================================================
  * ESPECIFICAÇÃO DO FORMATO DO ARQUIVO DE BACKUP (.zip)
  * ============================================================================
- * 1. Camada externa (arquivo baixado: trichoclin-backup-AAAA-MM-DD-HHmm.zip):
+ * 1. Camada externa (arquivo baixado: tressia-medical-backup-AAAA-MM-DD-HHmm.zip):
  *    - `backup-envelope.json`: metadados técnicos SEM dados pessoais (LGPD):
  *        * format: "trichoclin-encrypted-backup"
  *        * formatVersion: 1
@@ -194,7 +194,7 @@ export async function generateEncryptedBackupZip(
   }
 
   const manifest: BackupManifest = {
-    app: 'TrichoClin',
+    app: 'Tressia Medical',
     formatVersion: 1,
     schemaVersion: snapshot.schemaVersion,
     exportedAt: snapshot.exportedAt,
@@ -254,7 +254,7 @@ export async function generateEncryptedBackupZip(
   );
 
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16);
-  const filename = `trichoclin-backup-${stamp}.zip`;
+  const filename = `tressia-medical-backup-${stamp}.zip`;
   const finalBytes = new Uint8Array(outerZip.byteLength);
   finalBytes.set(outerZip);
   const blob = new Blob([finalBytes.buffer], { type: 'application/zip' });
@@ -293,7 +293,7 @@ export async function inspectEncryptedBackupFile(file: File): Promise<InspectedB
   const payloadEnc = outerEntries['payload.enc'];
   if (!envelopeBytes || !payloadEnc) {
     throw new Error(
-      'Arquivo ZIP incompatível: não foram encontrados backup-envelope.json e payload.enc do TrichoClin.'
+      'Arquivo ZIP incompatível: não foram encontrados backup-envelope.json e payload.enc do Tressia Medical.'
     );
   }
 

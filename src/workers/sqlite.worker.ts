@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 /**
- * Web Worker dedicado de persistência do TrichoClin.
+ * Web Worker dedicado de persistência do Tressia Medical.
  *
  * Por que um Web Worker?
  * - O backend OPFS do SQLite WASM utiliza FileSystemSyncAccessHandle (API síncrona),
@@ -168,10 +168,16 @@ async function initializeEngine(): Promise<StorageDiagnostics> {
     db!.exec({
       sql: `INSERT OR IGNORE INTO app_settings (key, value, updated_at) VALUES
         ('backup_reminder_days', '7', ?),
-        ('clinic_name', 'Clínica de Tricologia', ?),
+        ('clinic_name', 'Tressia Medical', ?),
         ('prescriber_name', 'Dr(a). Responsável Técnico', ?),
         ('prescriber_registry', 'CRM / CRBM / CRF', ?)`,
       bind: [now, now, now, now],
+    });
+    db!.exec({
+      sql: `UPDATE app_settings
+        SET value = 'Tressia Medical', updated_at = ?
+        WHERE key = 'clinic_name' AND value IN ('Clínica de Tricologia', 'TrichoClin')`,
+      bind: [now],
     });
 
     // Protocolos reutilizáveis de referência (apenas se a tabela estiver vazia e nunca inicializada)
@@ -417,7 +423,7 @@ async function handleExportBackupData(): Promise<BackupExportPayload> {
   const exportedAt = new Date().toISOString();
   const tables: Record<string, Record<string, unknown>[]> = {};
   const sqlLines: string[] = [
-    `-- TrichoClin SQLite Logical Dump`,
+    `-- Tressia Medical SQLite Logical Dump`,
     `-- Schema Version: ${CURRENT_SCHEMA_VERSION}`,
     `-- Exported At: ${exportedAt}`,
     `PRAGMA foreign_keys = OFF;`,

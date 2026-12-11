@@ -314,7 +314,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
       if (nextPerm === 'granted') {
         setBrowserEnabled(true);
         await dispatchLocalOsNotification(
-          'TrichoClin — Notificações ativadas',
+          'Tressia Medical — Notificações ativadas',
           'Você receberá avisos locais de retornos, exames e backups pendentes.'
         );
         onShowToast({
@@ -342,7 +342,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
 
   const handleSendTestNotification = async () => {
     const ok = await dispatchLocalOsNotification(
-      'TrichoClin · Teste de notificação local',
+      'Tressia Medical · Teste de notificação local',
       'Notificação disparada localmente pelo PWA sem uso de servidor externo.'
     );
     onShowToast({
@@ -382,7 +382,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
       });
 
       if (browserEnabled && browserPerm === 'granted') {
-        void dispatchLocalOsNotification(`TrichoClin · ${title.trim()}`, message.trim());
+        void dispatchLocalOsNotification(`Tressia Medical · ${title.trim()}`, message.trim());
       }
 
       setTitle('');

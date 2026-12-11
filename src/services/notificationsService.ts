@@ -447,7 +447,7 @@ export async function syncDueOsNotifications(
   let changed = false;
   for (const item of urgent.slice(0, 3)) {
     if (sentSet.has(item.id)) continue;
-    const ok = await dispatchLocalOsNotification(`TrichoClin · ${item.title}`, item.message, item.id);
+    const ok = await dispatchLocalOsNotification(`Tressia Medical · ${item.title}`, item.message, item.id);
     if (ok) {
       sentSet.add(item.id);
       changed = true;

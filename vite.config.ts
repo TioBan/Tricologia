@@ -7,7 +7,6 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
-    base: '/Tricologia/',
     plugins: [
       react(),
       tailwindcss(),
@@ -22,9 +21,9 @@ export default defineConfig(() => {
           'sqlite3.wasm',
         ],
         manifest: {
-          id: '/Tricologia/',
-          name: 'TrichoClin — Tricologia Clínica Offline',
-          short_name: 'TrichoClin',
+          id: '/',
+          name: 'Tressia Medical — Tricologia Clínica Offline',
+          short_name: 'Tressia',
           description:
             'Prontuário clínico de tricologia 100% offline-first com SQLite WASM, OPFS e backup local criptografado.',
           theme_color: '#0F4C5C',
@@ -32,24 +31,24 @@ export default defineConfig(() => {
           display: 'standalone',
           orientation: 'any',
           lang: 'pt-BR',
-          start_url: '/Tricologia/',
-          scope: '/Tricologia/',
+          start_url: '/',
+          scope: '/',
           categories: ['medical', 'health', 'productivity'],
           icons: [
             {
-              src: '/Tricologia/pwa-192x192.png',
+              src: '/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/Tricologia/pwa-512x512.png',
+              src: '/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/Tricologia/pwa-maskable-512x512.png',
+              src: '/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -71,6 +70,20 @@ export default defineConfig(() => {
                 expiration: {
                   maxEntries: 4,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /\.(?:png|jpg|jpeg|webp|svg)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'tressia-clinical-images-cache',
+                expiration: {
+                  maxEntries: 40,
+                  maxAgeSeconds: 60 * 60 * 24 * 90,
                 },
                 cacheableResponse: {
                   statuses: [0, 200],

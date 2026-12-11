@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { BackupRestoreView } from './components/BackupRestoreView';
+import { BrandMark } from './components/BrandMark';
 import { LoginView } from './components/LoginView';
 import {
   AppToastContainer,
@@ -191,15 +192,15 @@ export default function App() {
   };
 
   const currentNav = NAV_ITEMS.find((n) => n.key === activeModule) || NAV_ITEMS[0];
-  const clinicName = settings.clinic_name || 'Clínica de Tricologia';
+  const clinicName = settings.clinic_name || 'Tressia Medical';
   const prescriberName = settings.prescriber_name || 'Dr(a). Responsável Técnico';
   const prescriberRegistry = settings.prescriber_registry || 'CRM / CRBM / CRF';
 
   if (booting) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 text-center">
-        <img src="/icon.svg" alt="TrichoClin" className="h-12 w-12 rounded-xl mb-4" />
-        <h1 className="text-lg font-semibold text-slate-900">Inicializando TrichoClin</h1>
+        <BrandMark label="Tressia Medical" className="h-12 w-12 rounded-xl mb-4" />
+        <h1 className="text-lg font-semibold text-slate-900">Inicializando Tressia Medical</h1>
         <p className="mt-1 text-xs text-slate-500">
           Carregando SQLite WASM e montando armazenamento local OPFS em Web Worker…
         </p>
@@ -274,9 +275,9 @@ export default function App() {
           onClick={() => handleNavigate('dashboard')}
           className="flex items-center gap-2.5 text-left cursor-pointer"
         >
-          <img src="/icon.svg" alt="" className="h-7 w-7 rounded-lg shrink-0" />
+          <BrandMark className="h-7 w-7 rounded-lg shrink-0" />
           <span className="font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap">
-            TrichoClin
+            Tressia Medical
           </span>
         </button>
         <button

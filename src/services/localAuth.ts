@@ -117,7 +117,7 @@ export async function registerLocalClinician(params: {
   const username = params.username.trim().toLowerCase();
   const displayName = params.displayName.trim();
   const registry = params.registry.trim() || 'Registro Profissional';
-  const clinicName = params.clinicName.trim() || 'Clínica de Tricologia';
+  const clinicName = params.clinicName.trim() || 'Tressia Medical';
 
   if (!username || username.length < 3) {
     throw new Error('Informe um usuário ou e-mail com pelo menos 3 caracteres.');

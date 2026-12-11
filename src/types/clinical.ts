@@ -1,5 +1,5 @@
 /**
- * Modelos de domínio clínico e protocolos de persistência offline-first do TrichoClin.
+ * Modelos de domínio clínico e protocolos de persistência offline-first do Tressia Medical.
  * Todas as entidades clínicas pertencem a um paciente via patient_id (FK com ON DELETE CASCADE).
  */
 
@@ -286,7 +286,7 @@ export interface BackupManifestFileEntry {
 }
 
 export interface BackupManifest {
-  app: 'TrichoClin';
+  app: 'Tressia Medical' | 'TrichoClin';
   formatVersion: 1;
   schemaVersion: number;
   exportedAt: string;

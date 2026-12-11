@@ -69,7 +69,7 @@ export const BackupRestoreView: React.FC<BackupRestoreViewProps> = ({
     const [est, settings] = await Promise.all([estimateBackupSize(), getAppSettings()]);
     setEstimate(est);
     setReminderDays(Number(settings.backup_reminder_days || 7) || 7);
-    setClinicName(settings.clinic_name || 'Clínica de Tricologia');
+    setClinicName(settings.clinic_name || 'Tressia Medical');
     setPrescriberName(settings.prescriber_name || 'Dr(a). Responsável Técnico');
     setPrescriberRegistry(settings.prescriber_registry || 'CRM / CRBM / CRF');
 
@@ -104,7 +104,7 @@ export const BackupRestoreView: React.FC<BackupRestoreViewProps> = ({
     e.preventDefault();
     await Promise.all([
       setAppSetting('backup_reminder_days', String(Math.max(1, reminderDays))),
-      setAppSetting('clinic_name', clinicName.trim() || 'Clínica de Tricologia'),
+      setAppSetting('clinic_name', clinicName.trim() || 'Tressia Medical'),
       setAppSetting('prescriber_name', prescriberName.trim() || 'Dr(a). Responsável Técnico'),
       setAppSetting('prescriber_registry', prescriberRegistry.trim() || 'CRM / CRBM / CRF'),
     ]);

@@ -62,7 +62,7 @@ export const PWAInstallButton: React.FC = () => {
                   Role a lista e selecione <strong>Adicionar à Tela de Início</strong>.
                 </li>
                 <li>
-                  Confirme em <strong>Adicionar</strong> para abrir o TrichoClin offline em modo
+                  Confirme em <strong>Adicionar</strong> para abrir o Tressia Medical offline em modo
                   standalone.
                 </li>
               </ol>

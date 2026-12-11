@@ -30,7 +30,7 @@ function addPageHeader(doc: jsPDF, clinicName: string, subtitle: string): number
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.text(clinicName || 'TrichoClin — Tricologia Clínica', 15, 11);
+  doc.text(clinicName || 'Tressia Medical — Tricologia Clínica', 15, 11);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
@@ -225,7 +225,7 @@ export function downloadLgpdConsentPdf(params: {
   doc.text(patient.full_name, 57.5, y + 5, { align: 'center' });
   doc.text('Assinatura do Paciente / Responsável', 57.5, y + 9.5, { align: 'center' });
   doc.text(prescriberName || 'Profissional Responsável', 152.5, y + 5, { align: 'center' });
-  doc.text(clinicName || 'Clínica de Tricologia', 152.5, y + 9.5, { align: 'center' });
+  doc.text(clinicName || 'Tressia Medical', 152.5, y + 9.5, { align: 'center' });
 
   addFooter(doc);
   const safeName = patient.full_name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
