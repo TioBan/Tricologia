@@ -1,0 +1,6 @@
+{
+  "name": "TrichoClin — Tricologia Clínica Offline",
+  "description": "Prontuário clínico de tricologia 100% offline-first (PWA) com SQLite WASM, OPFS, tricoscopia por câmera, geração de PDF e backup local criptografado em ZIP.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
